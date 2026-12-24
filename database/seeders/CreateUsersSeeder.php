@@ -17,7 +17,7 @@ class CreateUsersSeeder extends Seeder
         $user = [
             [
                 'name' => 'Admin',
-                'email' => 'admin@Masterer.com',
+                'email' => 'admin@masterer.com',
                 'is_admin' => '1',
                 'password' => bcrypt('123456'),
             ],
@@ -30,7 +30,7 @@ class CreateUsersSeeder extends Seeder
         ];
 
         foreach ($user as $key => $value) {
-            User::create($value);
+            User::updateOrCreate(['email' => $value['email']], $value);
         }
     }
 }

@@ -90,7 +90,7 @@
 
             <div class="header-categories">
                 @foreach($categories as $category)
-                    <form action="" method="get">
+                    <form action="{{ route('homePage') }}" method="get">
                         <button id="{{ $category->id }}" type="submit">{{ $category->name }}</button>
                         <input type="hidden" name="category_id" value="{{ $category->id }}">
                     </form>
@@ -98,64 +98,31 @@
             </div>
         </div>
 
-        @php
-            $itens = [];
-            if (isset($_GET['category_id'])) {
-                $indice = 0;
-                $produtos = $resources;
-                foreach ($produtos as $produto){
-                    if($produto->categorie_id == $_GET['category_id']){
-                        $itens[$indice] = $produto;
-                        $indice++;
-                    }
-                }
-            }
-        @endphp
-
         <div class="content">
             <div class="container">
                     <div class="row row-cols-1 row-cols-md-3">
-                        @if (count($itens))
-                            @foreach($itens as $product)
-                                <div class="col mb-4">
-                                    <a style="text-decoration: none;" href="{{ route('home.produto', $product->id) }}">
-                                        <div class="card" style="width: 18rem;">
-                                                <img class='card-img-top img-product-index' src='{{URL::asset("/images-products/{$product->image}")}}' height="200" width="200"  alt='Example.jpeg'>
-                                            <div class="card-body">
-                                                <h5 class="card-title">{{$product->name}}</h5>
-                                                <p class="card-text">R$ {{$product->formatPrice()}}</p>
-                                                <form method="POST" action="{{ route('carrinho.adicionar') }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="id" value="{{ $product->id }}">
-                                                    <button class="btn-large red darken-4 col l12 m12 s12 tooltipped" data-position="bottom" data-delay="50" data-tooltip="O produto será adicionado ao seu carrinho">Comprar</button>
-                                                </form>
-                                            </div>
+                        @foreach($resources as $product)
+                            <div class="col mb-4">
+                                <div class="card" style="width: 18rem;">
+                                    <a style="text-decoration: none; color:black;" href="{{ route('home.produto', $product->id) }}">
+                                        <img class='card-img-top img-product-index' src='{{URL::asset("/images-products/{$product->image}")}}' height="200" width="200"  alt='Example.jpeg'>
+                                        <div class="card-body">
+                                            <h5 class="card-title">{{$product->name}}</h5>
+                                            <p class="card-text">R$ {{$product->formatPrice()}}</p>
 
                                         </div>
                                     </a>
+                                    <form method="POST" action="{{ route('carrinho.adicionar') }}">
+                                        {{ csrf_field() }}
+                                        <input type="hidden" name="id" value="{{ $product->id }}">
+                                        <button class="btn-large col l12 m12 s12 red darken-4 tooltipped" data-position="bottom" data-delay="50" data-tooltip="O produto será adicionado ao seu carrinho">Comprar</button>
+                                    </form>
                                 </div>
-                            @endforeach
+                            </div>
+                        @endforeach
 
-                        @else
-                            @foreach($resources as $product)
-                                <div class="col mb-4">
-                                    <div class="card" style="width: 18rem;">
-                                        <a style="text-decoration: none; color:black;" href="{{ route('home.produto', $product->id) }}">
-                                            <img class='card-img-top img-product-index' src='{{URL::asset("/images-products/{$product->image}")}}' height="200" width="200"  alt='Example.jpeg'>
-                                            <div class="card-body">
-                                                <h5 class="card-title">{{$product->name}}</h5>
-                                                <p class="card-text">R$ {{$product->formatPrice()}}</p>
-
-                                            </div>
-                                        </a>
-                                        <form method="POST" action="{{ route('carrinho.adicionar') }}">
-                                            {{ csrf_field() }}
-                                            <input type="hidden" name="id" value="{{ $product->id }}">
-                                            <button class="btn-large col l12 m12 s12 red darken-4 tooltipped" data-position="bottom" data-delay="50" data-tooltip="O produto será adicionado ao seu carrinho">Comprar</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
+                        @if ($resources->isEmpty())
+                            <p class="col">Nenhum produto encontrado.</p>
                         @endif
                     </div>
             </div>

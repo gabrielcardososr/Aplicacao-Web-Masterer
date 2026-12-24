@@ -15,7 +15,6 @@
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="/js/carrinho.js"></script>
 
     <link href="{{ asset('css/layouts/site/index.css') }}" rel="stylesheet">
     <link href="{{ asset('css/layouts/site/header.css') }}" rel="stylesheet">
@@ -98,9 +97,9 @@
                             <td> {{ $pedido_compra->produto->name }} </td>
                             <td>R$ {{ number_format($pedido_compra->produto->preco, 2, ',', '.') }} </td>
                             @php
-                                $total_pedido += $pedido_compra->Qtd * $pedido_compra->produto->preco;
+                                $total_pedido += $pedido_compra->valores;
                                 @endphp
-                            <td>R$ {{ number_format($total_pedido, 2, ',', '.') }}
+                            <td>R$ {{ number_format($pedido_compra->valores, 2, ',', '.') }}</td>
                             <td>
                                 <!--action=" { { route('carrinho.remove', $order->id) }} -->
                                 <a href="#" onclick="carrinhoRemoverProduto({{ $order->id }}, {{ $pedido_compra->product_id }}, 0)" class="tooltipped" data-position="right" data-delay="50" data-tooltip="Retirar produto do carrinho?">
@@ -131,7 +130,7 @@
                 </div>
             </div>
             @empty
-                <h5> Não há nenhum produto no Carrinho
+                <h5> Não há nenhum produto no Carrinho</h5>
             @endforelse
     </div>
         <form id="form-remover-produto" method="POST" action="{{ route('carrinho.remover') }}">

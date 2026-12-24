@@ -45,7 +45,7 @@ class CategoryRepository
         return Category::where('id', $id)->get()[0];
     }
 
-    public function index()
+    public static function index()
     {
         return Category::all();
     }

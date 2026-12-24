@@ -10,7 +10,7 @@ RUN apk --no-cache add --virtual .build-deps $PHPIZE_DEPS \
         git \
         libjpeg-turbo-dev \
         libpng-dev \
-    && pecl install xdebug
+    && pecl install xdebug-3.1.6
 
 RUN docker-php-ext-install pdo pdo_mysql
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg

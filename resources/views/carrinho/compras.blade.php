@@ -191,7 +191,3 @@
     </div>
 </body>
 </html>
-
-@push('scripts')
-    <script type="text/javascript" src="/js/carrinho.js"></script>
-@endpush

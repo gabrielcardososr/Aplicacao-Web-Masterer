@@ -29,13 +29,7 @@ class UserRepository
             throw new \Exception('Já existe um usuário com o login especificado.');
         }
 
-        $is_admin = null;
-        if($dados['email'] == 'admin@masterer.com'){
-            $is_admin = 1;
-        }
-
         $dados['password'] = Hash::make($dados['password']);
-        $dados['is_admin'] = $is_admin;
 
         $usuarioCriado = User::create($dados);
 
@@ -65,10 +59,10 @@ class UserRepository
 
     public static function findByEmail(string $email)
     {
-        return User::where('email', $email)->get()[0];
+        return User::where('email', $email)->first();
     }
 
-    public function index()
+    public static function index()
     {
         return User::all();
     }

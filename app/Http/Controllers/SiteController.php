@@ -14,12 +14,18 @@ class SiteController extends Controller
      */
     public function index()
     {
-        $resources = Product::all();
+        $query = Product::query();
 
         if (request()->get('search-product')) {
             $nameProduct = request()->get('search-product');
-            $resources = Product::where('name', 'like', "%{$nameProduct}%")->get();
+            $query->where('name', 'like', "%{$nameProduct}%");
         }
+
+        if (request()->get('category_id')) {
+            $query->where('categorie_id', request()->get('category_id'));
+        }
+
+        $resources = $query->get();
 
         return view('welcome', [
             'resources' => $resources
