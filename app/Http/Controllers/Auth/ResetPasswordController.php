@@ -7,6 +7,7 @@ use App\Mail\ResetPassword;
 use App\Providers\RouteServiceProvider;
 use App\Repositories\UserRepository;
 use Illuminate\Foundation\Auth\ResetsPasswords;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Hash;
@@ -34,9 +35,9 @@ class ResetPasswordController extends Controller
      */
     protected $redirectTo = RouteServiceProvider::HOME;
 
-    public function resetPassword()
+    public function resetPassword(Request $request)
     {
-        $email_address = $_REQUEST['email'];
+        $email_address = $request->validate(['email' => ['required', 'email']])['email'];
         $this->sendEmail($email_address);
         return redirect()->route('login');
     }
@@ -44,6 +45,11 @@ class ResetPasswordController extends Controller
     public function sendEmail($email_address)
     {
         $user = UserRepository::findByEmail($email_address);
+
+        if ($user === null) {
+            return;
+        }
+
         $randomPassword = Str::random(8);
         $user->password = $randomPassword;
 

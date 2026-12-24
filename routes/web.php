@@ -30,11 +30,11 @@ Route::get('/login', function () {
 
 Route::get('/user/{id}', function () {
     return view('profile');
-})->name('profile');
+})->name('profile')->middleware(['auth', 'own_profile']);
 
 Route::get('/user/delete/{id}', function () {
     return view('deleteProfile');
-})->name('deleteProfile');
+})->name('deleteProfile')->middleware(['auth', 'own_profile']);
 
 Auth::routes();
 
@@ -54,8 +54,8 @@ Route::get('admin/home', [HomeController::class, 'adminHome'])->name('admin.home
 
 Route::post('reset/password/', [ResetPasswordController::class, 'resetPassword'])->name('reset');
 Route::post('/signup', [App\Http\Controllers\UserController::class, 'create'])->name('signup');
-Route::post('/user/edit/{id}', [App\Http\Controllers\UserController::class, 'editProfileUser'])->name('editProfile');
-Route::post('/user/delete/{id}', [App\Http\Controllers\UserController::class, 'deleteProfileUser'])->name('deleteUser');
+Route::post('/user/edit/{id}', [App\Http\Controllers\UserController::class, 'editProfileUser'])->name('editProfile')->middleware(['auth', 'own_profile']);
+Route::post('/user/delete/{id}', [App\Http\Controllers\UserController::class, 'deleteProfileUser'])->name('deleteUser')->middleware(['auth', 'own_profile']);
 
 
 Route::get('/admin/categories', function () {

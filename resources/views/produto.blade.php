@@ -90,27 +90,13 @@
 
             <div class="header-categories">
                 @foreach($categories as $category)
-                    <form action="" method="get">
+                    <form action="{{ route('homePage') }}" method="get">
                         <button id="{{ $category->id }}" type="submit">{{ $category->name }}</button>
                         <input type="hidden" name="category_id" value="{{ $category->id }}">
                     </form>
                 @endforeach
             </div>
         </div>
-
-        @php
-            $itens = [];
-            if (isset($_GET['category_id'])) {
-                $indice = 0;
-                $produtos = $resources;
-                foreach ($produtos as $produto){
-                    if($produto->categorie_id == $_GET['category_id']){
-                        $itens[$indice] = $produto;
-                        $indice++;
-                    }
-                }
-            }
-        @endphp
 
         <div class="content">
             <div class="container">
